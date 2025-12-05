@@ -27,7 +27,7 @@ const FileUpload = () => {
         try {
             setError('');
             setResult(null);
-            const response = await axios.post('http://localhost:3000/compare', formData, {
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/compare`, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },

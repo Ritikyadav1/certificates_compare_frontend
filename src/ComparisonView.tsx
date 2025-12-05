@@ -21,7 +21,7 @@ const ComparisonView: React.FC<ComparisonViewProps> = ({ onComparisonComplete })
         formData.append('certificate2', file2);
 
         try {
-            const res = await axios.post('http://localhost:3000/compare', formData);
+            const res = await axios.post(`${import.meta.env.VITE_API_URL}/compare`, formData);
             setResult(res.data);
             onComparisonComplete();
         } catch (err) {

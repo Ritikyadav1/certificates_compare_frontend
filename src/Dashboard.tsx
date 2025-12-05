@@ -12,8 +12,8 @@ const Dashboard: React.FC = () => {
     const fetchData = async () => {
         try {
             const [historyRes, filesRes] = await Promise.all([
-                axios.get('http://localhost:3000/history'),
-                axios.get('http://localhost:3000/files')
+                axios.get(`${import.meta.env.VITE_API_URL}/history`),
+                axios.get(`${import.meta.env.VITE_API_URL}/files`)
             ]);
             setHistory(historyRes.data);
             setFiles(filesRes.data);
@@ -30,14 +30,14 @@ const Dashboard: React.FC = () => {
 
     const handleClearHistory = async () => {
         try {
-            await axios.post('http://localhost:3000/history/clear');
+            await axios.post(`${import.meta.env.VITE_API_URL}/history/clear`);
             fetchData();
         } catch (err) { console.error(err); }
     };
 
     const handleClearFiles = async () => {
         try {
-            await axios.post('http://localhost:3000/files/clear');
+            await axios.post(`${import.meta.env.VITE_API_URL}/files/clear`);
             fetchData();
         } catch (err) { console.error(err); }
     };
